@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Registration Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+    }
+    .form-container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #555;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #4CAF50;
+    }
+    input.error, select.error {
+      border-color: red;
+    }
+    input.success, select.success {
+      border-color: #4CAF50;
+    }
+    .error-msg {
+      color: red;
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #45a049; }
+    #message {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 6px;
+    }
+    #message.success {
+      color: green;
+      background: #e8f5e9;
+    }
+    #message.error {
+      color: red;
+      background: #ffebee;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>🎟️ Event Registration</h2>
+
+    <!-- Full Name -->
+    <label>Full Name</label>
+    <input type="text" id="name" placeholder="Enter your full name" oninput="validateName()">
+    <span class="error-msg" id="nameError">⚠️ Name must be at least 3 characters (letters only)</span>
+
+    <!-- Email -->
+    <label>Email Address</label>
+    <input type="email" id="email" placeholder="Enter your email" oninput="validateEmail()">
+    <span class="error-msg" id="emailError">⚠️ Enter a valid email (e.g. user@example.com)</span>
+
+    <!-- Phone -->
+    <label>Phone Number</label>
+    <input type="tel" id="phone" placeholder="Enter 10-digit phone number" oninput="validatePhone()">
+    <span class="error-msg" id="phoneError">⚠️ Phone must be exactly 10 digits</span>
+
+    <!-- College -->
+    <label>College / Organization</label>
+    <input type="text" id="org" placeholder="Enter your college or org" oninput="validateOrg()">
+    <span class="error-msg" id="orgError">⚠️ Organization name must be at least 3 characters</span>
+
+    <!-- Event -->
+    <label>Event</label>
+    <select id="event" onchange="validateEvent()">
+      <option value="">-- Select Event --</option>
+      <option value="hackathon">Hackathon</option>
+      <option value="workshop">Workshop</option>
+      <option value="seminar">Seminar</option>
+    </select>
+    <span class="error-msg" id="eventError">⚠️ Please select an event</span>
+
+    <button onclick="register()">Register</button>
+    <div id="message"></div>
+  </div>
+
+  <script>
+
+    // ✅ Validate Full Name
+    function validateName() {
+      const val = document.getElementById('name').value.trim();
+      const err = document.getElementById('nameError');
+      const inp = document.getElementById('name');
+      const regex = /^[a-zA-Z\s]{3,}$/;
+      if (!regex.test(val)) {
+        inp.className = 'error';
+        err.style.display = 'block';
+        return false;
+      }
+      inp.className = 'success';
+      err.style.display = 'none';
+      return true;
+    }
+
+    // ✅ Validate Email
+    function validateEmail() {
+      const val = document.getElementById('email').value.trim();
+      const err = document.getElementById('emailError');
+      const inp = document.getElementById('email');
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!regex.test(val)) {
+        inp.className = 'error';
+        err.style.display = 'block';
+        return false;
+      }
+      inp.className = 'success';
+      err.style.display = 'none';
+      return true;
+    }
+
+    // ✅ Validate Phone
+    function validatePhone() {
+      const val = document.getElementById('phone').value.trim();
+      const err = document.getElementById('phoneError');
+      const inp = document.getElementById('phone');
+      const regex = /^[0-9]{10}$/;
+      if (!regex.test(val)) {
+        inp.className = 'error';
+        err.style.display = 'block';
+        return false;
+      }
+      inp.className = 'success';
+      err.style.display = 'none';
+      return true;
+    }
+
+    // ✅ Validate Organization
+    function validateOrg() {
+      const val = document.getElementById('org').value.trim();
+      const err = document.getElementById('orgError');
+      const inp = document.getElementById('org');
+      if (val.length < 3) {
+        inp.className = 'error';
+        err.style.display = 'block';
+        return false;
+      }
+      inp.className = 'success';
+      err.style.display = 'none';
+      return true;
+    }
+
+    // ✅ Validate Event
+    function validateEvent() {
+      const val = document.getElementById('event').value;
+      const err = document.getElementById('eventError');
+      const inp = document.getElementById('event');
+      if (!val) {
+        inp.className = 'error';
+        err.style.display = 'block';
+        return false;
+      }
+      inp.className = 'success';
+      err.style.display = 'none';
+      return true;
+    }
+
+    // ✅ Final Register Function
+    function register() {
+      const isNameValid  = validateName();
+      const isEmailValid = validateEmail();
+      const isPhoneValid = validatePhone();
+      const isOrgValid   = validateOrg();
+      const isEventValid = validateEvent();
+
+      const msg = document.getElementById('message');
+
+      if (!isNameValid || !isEmailValid || !isPhoneValid || !isOrgValid || !isEventValid) {
+        msg.className = 'error';
+        msg.innerText = '❌ Please fix the errors above before submitting!';
+        return;
+      }
+
+      const name  = document.getElementById('name').value.trim();
+      const event = document.getElementById('event').value;
+      const email = document.getElementById('email').value.trim();
+
+      msg.className = 'success';
+      msg.innerText = `✅ ${name} registered successfully for ${event}! Confirmation sent to ${email}`;
+    }
+  </script>
+</body>
+</html>
